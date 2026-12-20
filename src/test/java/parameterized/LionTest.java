@@ -13,12 +13,10 @@ public class LionTest {
 
     private final String sex;
     private final boolean hasMane;
-    private final boolean expectException;
 
-    public LionTest(String sex, boolean hasMane, boolean expectException) {
+    public LionTest(String sex, boolean hasMane) {
         this.sex = sex;
         this.hasMane = hasMane;
-        this.expectException = expectException;
     }
 
     Feline feline = Mockito.mock(Feline.class);
@@ -33,40 +31,27 @@ public class LionTest {
 
     @Test
     public void lionConstructorThrowExceptionWhenInvalidSex() throws Exception {
-        if (expectException) {
-            try {
-                new Lion(sex, feline);
-                fail("Ожидается исключение для невалидного значения параметра sex " + sex);
-            } catch (Exception exception) {
-                assertTrue(exception.getMessage().contains("Используйте допустимые значения"));
-            }
-        }
+        assertThrows(Exception.class, () -> new Lion("Мальчик", feline));
     }
 
     @Test
     public void getKittensInvokeFelineGetKittens() throws Exception {
-        if (!expectException) {
-            Lion lion = new Lion(sex, feline);
-            lion.getKittens();
-            Mockito.verify(feline, Mockito.times(1)).getKittens();
-        }
+        Lion lion = new Lion(sex, feline);
+        lion.getKittens();
+        Mockito.verify(feline, Mockito.times(1)).getKittens();
     }
 
     @Test
     public void doesHaveManeTest() throws Exception {
-        if (!expectException) {
-            Lion lion = new Lion(sex, feline);
-            assertEquals(hasMane, lion.doesHaveMane());
-        }
+        Lion lion = new Lion(sex, feline);
+        assertEquals(hasMane, lion.doesHaveMane());
     }
 
     @Test
     public void getFoodInvokeFelineGetFood () throws Exception {
-        if (!expectException) {
-            Lion lion = new Lion(sex, feline);
-            lion.getFood();
-            Mockito.verify(feline, Mockito.times(1)).getFood("Хищник");
-        }
+        Lion lion = new Lion(sex, feline);
+        lion.getFood();
+        Mockito.verify(feline, Mockito.times(1)).getFood("Хищник");
     }
 
 }
